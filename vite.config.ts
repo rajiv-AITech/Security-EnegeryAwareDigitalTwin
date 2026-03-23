@@ -4,7 +4,7 @@ import path from 'path'
 export default defineConfig({
   plugins: [react()],
   base: process.env.GITHUB_PAGES ? '/sentinel/' : '/',
-  resolve: { alias: { '@': path.resolve(__dirname, './src') } },
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 3000, host: true },
   build: {
     outDir: 'dist', sourcemap: true,
